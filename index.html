@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mina's Turkish Adventures</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f3ee;
+      color: #2b2b2b;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px 25px;
+      background: #fff;
+      border-bottom: 1px solid #e0d8cf;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      color: #8b4a2f;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .gallery {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 30px 20px 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .caption {
+      text-align: center;
+      padding: 10px;
+      font-size: 0.95rem;
+      color: #8b4a2f;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      background: #fff;
+      color: #777;
+      border-top: 1px solid #e0d8cf;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Mina's Turkish Adventures</h1>
+    <p>گالری کتاب‌های مصور مینا در ماجراجویی‌های ترکی</p>
+  </header>
+
+  <main class="gallery" id="gallery"></main>
+
+  <footer>
+    © Mina's Turkish Adventures
+  </footer>
+
+  <script>
+    const gallery = document.getElementById("gallery");
+
+    for (let i = 1; i <= 50; i++) {
+      const number = String(i).padStart(2, "0");
+
+      const item = document.createElement("div");
+      item.className = "gallery-item";
+
+      item.innerHTML = `
+        <img src="images/${number}.png" alt="Mina's Turkish Adventures ${number}">
+        <div class="caption">${number}</div>
+      `;
+
+      gallery.appendChild(item);
+    }
+  </script>
+
+</body>
+</html>
